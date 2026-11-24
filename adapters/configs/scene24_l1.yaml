@@ -55,6 +55,11 @@ train_q:
     repo_ids: [rollouts_with_demos]
     bucket_overrides: {rollouts_with_demos: episode_labels}
 self_improve:
+  offline:
+    # Reward buckets in the checkpoint are keyed by logical dataset ID.
+    # Set the offline root separately to select the verified data revision.
+    repo_ids: ${cfg:train_q.dataset.repo_ids}
+    bucket_overrides: ${cfg:train_q.dataset.bucket_overrides}
   wandb:
     project: ""
     entity: ""
