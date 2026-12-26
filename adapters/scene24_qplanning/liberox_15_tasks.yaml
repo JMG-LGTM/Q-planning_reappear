@@ -1,0 +1,79 @@
+# The 15 LIBERO-X tasks (v5, fixed 2026-12-24). Order = task id used for seeding; do not reorder.
+# Snapshots live in $LIBEROX_TASK_RESOURCES/<tag>/task_snapshot (task.json, task.bddl, initial_states.init).
+# Task 15 uses a revised initial-state file: states 0 and 9 start with the bottle standing.
+tasks:
+  - tag: switch_s44_l1_open_microwave
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE44_open_the_microwave"
+    max_steps: 750
+    bddl_sha256: 60cd97d98d49e25fca1bf29edae3327dd41a2e5bfc93038165c9747bd3eea08e
+    init_sha256: 62820d2094546b5ec35b23679a0196b3e56558fd36cc9953c378a84f0c0a7b4d
+  - tag: switch_s36_l1_stove_off
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE36_turn_off_the_flat_stove"
+    max_steps: 600
+    bddl_sha256: 90a9efa9b958829dc3a9af0d12270a11f29de56f45b3c77f5d1a51e6c82a7bd6
+    init_sha256: abbe4871c87c5af698e2af957dab7e1f263b80c847a97cf70770cd7ce55bf23b
+  - tag: switch_s36_l1_open_middle_drawer
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE36_open_the_middle_drawer_of_the_wooden_cabinet"
+    max_steps: 550
+    bddl_sha256: fc6880084bcffe06ab70d89f6cadda14dfb6f6330ba3b185de892988b1fe2e3a
+    init_sha256: c64147067c83192f6e8cad97bb3daed4d4032e8a058aec1050ef9343c6be9668
+  - tag: switch_s45_l1_close_two_drawers
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE45_close_the_top_and_middle_drawer_of_the_white_cabinet"
+    max_steps: 1050
+    bddl_sha256: 214db3d95ee6b65875fc523f3ab69aded601affd9cdbf588ac3cca79d487e061
+    init_sha256: b7be7a0a8f1caed19baa2c97ceae22846a38cc31e7ef67ca98ef84bdd8918b4d
+  - tag: switch_s1_l3_open_middle_drawer
+    task_id: "LEVEL3::EXTENSION_KITCHEN_SCENE1_LEVEL3__T8_open_the_middle_drawer_of_the_wooden_cabinet"
+    max_steps: 900
+    bddl_sha256: c03ae40d7dbff85dce5ebd3d29a9c9e77031e4eea82992a74d1afcb9853ff3b8
+    init_sha256: 7b1cdfd37763648bafb40fab5deea2c9219f504350c277d4e2475757161f9704
+  - tag: comb_s45_l1_close_top_bowl_middle_drawer
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE45_close_the_top_drawer_of_the_white_cabinet_and_place_the_bowl_in_the_middle_drawer"
+    max_steps: 950
+    bddl_sha256: 6f4c360079ee017b68d6678561f9b10463e1b89b0ff7995464fb2e9356ed5cb0
+    init_sha256: 5ae692ae2f4fe22c7aab1ff22b406fbecc38980d7d5c679e9e5fa8afd7152cec
+  - tag: comb_s5_l1_green_bowl_bottom_drawer_close
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE5_place_the_green_bowl_in_the_bottom_drawer_of_the_white_cabinet_and_close_the_drawer"
+    max_steps: 1050
+    bddl_sha256: 4b0f08f1803b585afd030f7b65f4e0cb0e5a2bd1de87a03bc84a992c388819e1
+    init_sha256: c7d20c7d13b19bc96c97889c9b9198c99be909200ff621c7e9cc3fe2bca10297
+  - tag: comb_s40_l1_moka_on_stove_turn_off
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE40_place_the_moka_pot_on_the_stove_and_turn_off_the_stove"
+    max_steps: 1000
+    bddl_sha256: a71064ddcc1f2d4f139c854746ce019f13fb0319b6aca82537b93ac77e18adc4
+    init_sha256: c818f9850db11ace44c68d1e6c670a0b5bf29cafd3cfff657fb215f8b936030b
+  - tag: comb_s45_l3_bowl_top_drawer_close
+    task_id: "LEVEL3::EXTENSION_KITCHEN_SCENE45_LEVEL3__T256_place_the_bowl_in_the_top_drawer_and_close_the_top_drawer"
+    max_steps: 700
+    bddl_sha256: ea0ac6f6278fd0781fcceccd384335f67125d5c964e8a0d28c31838dc0eb449f
+    init_sha256: 48f17a75dfc4dcf3eedb82af846d3403bd7321a53c2c8fff8522feef5f37b212
+  - tag: comb_s11_l1_green_bowl_stove_turn_on
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE11_place_the_green_bowl_on_the_flat_stove_and_turn_on_the_flat_stove"
+    max_steps: 1050
+    bddl_sha256: c3bddee6473509ec5b5571bf81f61510be2cece53669204a898fd6e840447bca
+    init_sha256: cc6a76adca587c8980ee40bcb806a779edd69e7659cbc08caeb2a2bb751e6041
+  - tag: pnp_s24_l1_two_bowls_two_plates
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE24_green_bowl_onto_plate_that_is_table_center_and_black_bowl_onto_plate_that_is_next_blue_bowl"
+    max_steps: 950
+    bddl_sha256: 4a7bc2ed83a9954bc3d22af694d92d95f21ccb241f6092d05bb07c15cb26f663
+    init_sha256: 63be59bea77c22702afe51d84dcf9097beea47b88184354faaa1bbf4af812f5b
+  - tag: pnp_s31_l1_largest_medium_bowls_drainer
+    task_id: "LEVEL1::EXTENSION_KITCHEN_SCENE31_largest_bowl_left_side_drainer_and_medium_bowl_right_side"
+    max_steps: 1200
+    bddl_sha256: d43c38aa4e2064041d81df370ea225d46f4886f688e075587b11bfb5b7cc6c7f
+    init_sha256: 36746b6905716002ad17ce3c2ede822573b6bce8e22dea643011f2f81d948484
+  - tag: pnp_s41_l2_moka_in_basket
+    task_id: "LEVEL2::EXTENSION_KITCHEN_SCENE41_place_the_moka_pot_in_the_basket"
+    max_steps: 650
+    bddl_sha256: edfbf46b8908438a3ead93b7c80339d0a5f7d16fb74fda053f07f40172877eb9
+    init_sha256: 24cb8bfdcbb8ebbb4de729cd07d8efe961ce2f4985fc694f1cfd439a103b3ec1
+  - tag: pnp_s30_l3_frypan_on_shelf
+    task_id: "LEVEL3::EXTENSION_KITCHEN_SCENE30_LEVEL3__T170_place_the_frypan_on_top_of_the_wooden_shelf"
+    max_steps: 650
+    bddl_sha256: 1d082dbff247fe4a7cf9eaf784023a94ab1e83566aee8f9ef2b54d1a224e349c
+    init_sha256: 865082f2bb6a56cc2f07aca52c606d56a586659b2a9dae819a78975cb0b9ff18
+  - tag: pnp_s10_l2_wine_bottle_drainer_left
+    task_id: "LEVEL2::EXTENSION_KITCHEN_SCENE10_place_the_wine_bottle_to_the_left_of_the_bowl_drainer"
+    max_steps: 700
+    bddl_sha256: 2f1e7aa1a341d362ff3a184a0bcf67613234ec4c2212adf8bc21056dccba87f5
+    init_sha256: d82e384b80ec7ff2c4115d7aa031d761a4c1e39ab7829895610860881a1ea77a
