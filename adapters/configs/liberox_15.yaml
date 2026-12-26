@@ -1,0 +1,78 @@
+# Fifteen LIBERO-X tasks (5 switch, 5 combined, 5 pick-and-place) sharing one Q-function.
+# Planner and per-round protocol are those of scene24_l1.yaml.
+extends: ../../configs/base.yaml
+run_name: liberox_15
+seed: 0
+allow_nondeterministic_bicubic_backward: true
+paths:
+  bc_checkpoint: ${env:OPENPI_CHECKPOINT:}
+  q_checkpoint: ${env:QPLANNING_Q_CHECKPOINT:}
+  dataset_root: ${env:QPLANNING_DATASET_ROOT:}
+bc:
+  type: openpi_pi05
+  baseline_denoise_steps: 10
+  extra:
+    n_action_steps: 8
+    episode_protocol:
+      num_initial_states: 10
+      eval_seed_start: 0
+      # TRAIN_SEED_STRIDE in the pinned upstream collection loop.
+      upstream_train_seed_offset: 1000000
+      train_seed_base: 3000
+      train_round_stride: 1000
+      first_collection_round: 1
+benchmark:
+  name: liberox_15
+  env_type: libero
+  suite: liberox_15
+  # Per-task step limits come from scene24_qplanning/liberox_15_tasks.yaml.
+  episode_length: 1200
+  observation_height: 256
+  observation_width: 256
+execution:
+  n_action_steps: 8
+qfunction:
+  h: 10
+  terminal_bonuses: {q5: 1.0, play: 0.0}
+  camera_keys: [observation.images.image, observation.images.wrist_image]
+planner:
+  type: q_weighted
+  n_samples: 64
+  n_elites: 16
+  denoise_steps: 3
+  temperature: 1.0
+eval:
+  episodes_per_task: 100
+  start_seed: 0
+train_q:
+  wandb:
+    project: ""
+    entity: ""
+  steps: 40000
+  # Four GPUs × 24 rows per microbatch × 2 accumulation steps = effective batch 192.
+  batch_size: 24
+  grad_accum_steps: 2
+  num_gpus: 4
+  save_freq: 1000
+  dataset:
+    # Model 1 is trained on successful rollouts only, as in the official recipe.
+    repo_ids: [task15_r0_success1036]
+    bucket_overrides: {task15_r0_success1036: q5}
+self_improve:
+  offline:
+    # Reward buckets in the checkpoint are keyed by logical dataset ID.
+    # Set the offline root separately to select the verified data revision.
+    repo_ids: ${cfg:train_q.dataset.repo_ids}
+    bucket_overrides: ${cfg:train_q.dataset.bucket_overrides}
+  wandb:
+    project: ""
+    entity: ""
+  iterations: 3
+  train_episodes_per_task: 100
+  heldout_episodes_per_task: 0
+  finetune_steps: 200
+  finetune_lr: 1.0e-5
+  batch_size: 12
+  grad_accum_steps: 4
+  flush_every: 4
+  online_fraction: 0.5
